@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop – Lieferdienst Bergheim | Supermarkt & Kiosk an die Haustür</title>
+<meta name="description" content="Der ganze HIT-Markt & Kiosk an deine Haustür in Bergheim: Getränke, Obst & Gemüse, Tiefkühl, Milchprodukte, Snacks, Haushalt und mehr. Auswählen oder eigene Einkaufsliste schicken – per WhatsApp bestellen.">
+<link rel="canonical" href="https://lieferdienst-bergheim.de/shop.html">
+<meta name="theme-color" content="#10b981">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Shop – Lieferdienst Bergheim | Supermarkt an die Haustür">
+<meta property="og:description" content="Der ganze HIT-Markt an deine Tür. Auswählen oder Einkaufsliste schicken – per WhatsApp bestellen.">
+<meta property="og:url" content="https://lieferdienst-bergheim.de/shop.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛵</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
+<style>
+  .shop-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+  .shop-layout>*{min-width:0}
+  .kiosk-bar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+  .kiosk-bar .dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:0 0 auto;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+
+  /* Personal-shopper / custom list */
+  .listcard{background:linear-gradient(120deg,#0ea371,#10b981);color:#fff;border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:var(--shadow-lg)}
+  .listcard h3{color:#fff;margin:0 0 4px;font-size:20px}
+  .listcard p{color:rgba(255,255,255,.92);margin:0 0 14px;font-size:14px}
+  .listcard textarea{width:100%;border:0;border-radius:12px;padding:13px 14px;font-family:inherit;font-size:15px;min-height:96px;resize:vertical;color:var(--ink)}
+  .listcard .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .listcard .row input{flex:0 0 130px;border:0;border-radius:10px;padding:11px 12px;font-size:15px;color:var(--ink)}
+  .listcard .btn-wa{background:#fff;color:#0e9f6e}
+  .listcard small{display:block;color:rgba(255,255,255,.85);margin-top:10px;font-size:12px}
+
+  /* Toolbar: search + category chips */
+  .toolbar{position:sticky;top:64px;z-index:40;background:rgba(248,250,252,.96);backdrop-filter:blur(8px);padding:12px 0;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;background:#fff}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:thin;min-width:0}
+  .chips a{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--body);white-space:nowrap;text-decoration:none}
+  .chips a:hover{border-color:var(--green);color:var(--green-d);text-decoration:none}
+
+  .vending{background:linear-gradient(180deg,#1f2937,#111827);border-radius:22px;padding:16px;box-shadow:0 18px 50px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+  .vending-screen{background:#0b1220;border-radius:14px;padding:16px 14px}
+  .shelf{margin-bottom:18px;scroll-margin-top:150px}
+  .shelf:last-child{margin-bottom:0}
+  .shelf-label{display:flex;align-items:center;gap:8px;color:#e5e7eb;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:6px 4px 12px}
+  .shelf-label .bar{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
+  .vm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+
+  .tile{background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .slot{position:relative;height:118px;display:grid;place-items:center;background:radial-gradient(120px 80px at 50% 35%,#ffffff,#eef2f7);border-bottom:1px solid var(--line)}
+  .slot .emoji{font-size:46px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
+  .slot img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;mix-blend-mode:multiply}
+  .slot .age{position:absolute;top:8px;right:8px;background:#dc2626;color:#fff;font:800 10px/1 var(--font);padding:4px 6px;border-radius:6px}
+  .tile .body{padding:10px 11px 11px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .tile .nm{font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.25}
+  .tile .pr{font-weight:800;color:var(--green-d);font-size:15px;margin-top:auto}
+  .tile .add{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .tile .add button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-size:18px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1}
+  .tile .add button:hover{border-color:var(--green);color:var(--green-d)}
+  .tile .add .n{font-weight:800;min-width:18px;text-align:center}
+  .addbtn{flex:1;height:30px;border-radius:9px;border:0;background:var(--green);color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+  .addbtn:hover{background:var(--green-d)}
+  .noresult{color:#9aa6b2;text-align:center;padding:30px}
+
+  .cart{position:sticky;top:140px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-lg);max-height:calc(100vh - 160px);overflow:auto}
+  .cart h3{margin:0 0 14px}
+  .cart .empty{color:var(--muted);font-size:15px;text-align:center;padding:20px 0}
+  .cart-item{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--soft2)}
+  .cart-item .ci-name{color:var(--ink)}
+  .cart-line{display:flex;justify-content:space-between;font-size:15px;margin:8px 0}
+  .cart-total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;color:var(--ink);margin:12px 0;padding-top:12px;border-top:2px solid var(--line)}
+  .cart .minwarn{background:#fef3c7;color:#92400e;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;margin-bottom:12px;text-align:center}
+
+  .mobile-cart{display:none}
+  @media(max-width:860px){
+    .shop-layout{grid-template-columns:1fr}
+    .cart{display:none}
+    .toolbar{top:64px}
+    .mobile-cart{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(15,23,42,.12);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+    .mobile-cart .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .mobile-cart .sum{font-weight:800;color:var(--ink)}
+    .section{padding-bottom:120px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="logo">🛵</span> Lieferdienst Bergheim</a>
+    <button class="nav-toggle" aria-label="Menü" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="nav">
+      <a href="shop.html" data-i18n="nav_shop">Shop</a>
+      <a href="index.html#so-gehts" data-i18n="nav_how">So geht's</a>
+      <a href="pakete.html" data-i18n="nav_parcels">Pakete</a>
+      <a href="kiosk.html" data-i18n="nav_kiosk">Für Kioske</a>
+      <button class="lang-toggle" onclick="toggleLang()">🌐 EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" style="padding:36px 0 22px">
+  <div class="wrap center">
+    <span class="pill" data-i18n="shop_pill">🏪 HIT-Markt + Kiosk · an deine Tür</span>
+    <h1 style="font-size:clamp(26px,5.5vw,40px)" data-i18n="shop_h1">Der ganze Supermarkt. Geliefert.</h1>
+    <p class="tagline" data-i18n="shop_tagline">Über 150 Artikel aus dem HIT-Markt und dem Kiosk – oder schick einfach deine eigene Einkaufsliste. Wir kaufen ein und bringen alles an deine Haustür.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:8px">
+  <div class="wrap">
+    <div class="kiosk-bar">
+      <span class="dot"></span>
+      <div data-i18n-html="shop_kiosk"><b>HIT-Markt · Intro Kiosk</b> · Bergheim &nbsp;<span class="muted" style="font-size:14px">– geöffnet 8–19 Uhr · weitere Kioske folgen (viele bis 1–2 Uhr)</span></div>
+    </div>
+
+    <div class="shop-layout">
+      <div>
+        <!-- Personal shopper / custom HIT list -->
+        <div class="listcard">
+          <h3 data-i18n="list_h">🛒 Eigene HIT-Einkaufsliste</h3>
+          <p data-i18n="list_p">Du findest etwas nicht in der Liste? Schreib einfach auf, was du brauchst – wir kaufen es im HIT-Markt und liefern es dir. Wie dein persönlicher Einkäufer.</p>
+          <textarea id="listText" data-i18n-ph="list_ph" placeholder="z. B.&#10;2x Milch&#10;1x Packung Hähnchenbrust&#10;Spülmaschinentabs&#10;Bananen"></textarea>
+          <div class="row">
+            <input id="listBudget" type="text" inputmode="decimal" data-i18n-ph="list_budget_ph" placeholder="Budget € (optional)">
+            <a class="btn btn-wa" id="listSend" href="#" target="_blank" rel="noopener" data-i18n="list_send">💬 Liste senden</a>
+          </div>
+          <small data-i18n="list_small">Du zahlst den HIT-Kassenpreis + Service (15 %, mind. 3,00 €) + Lieferung. Den genauen Betrag bestätigen wir, bevor wir losfahren. Bezahlung bar bei Lieferung.</small>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <input class="search" id="search" type="search" data-i18n-ph="search_ph" placeholder="🔎 Produkt suchen … (z. B. Cola, Milch, Pizza)">
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <div class="vending">
+          <div class="vending-screen" id="catalog"></div>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:16px" data-i18n="age_note">🔞 Tabak, Vapes & Alkohol nur ab 18 – Ausweiskontrolle bei Lieferung. Produktfotos: Open Food Facts. Preise sind Beispielwerte (HIT/REWE-Niveau) und werden bestätigt.</p>
+      </div>
+
+      <aside class="cart">
+        <h3 data-i18n="cart_h">🛒 Dein Warenkorb</h3>
+        <div id="cart-body"><div class="empty">Noch nichts ausgewählt.</div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="mobile-cart" id="mobile-cart" style="display:none">
+  <div class="row">
+    <div><div class="sum" id="m-total">0,00 €</div><div class="muted" style="font-size:12px" id="m-count">0 Artikel</div></div>
+    <a class="btn btn-wa" id="m-order" href="#">💬 Bestellen</a>
+  </div>
+</div>
+
+<footer style="margin-bottom:0">
+  <div class="wrap"><div class="legal">© 2026 Lieferdienst Bergheim · <a href="index.html">Start</a> · <a href="pakete.html">Pakete</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div></div>
+</footer>
+
+<script>
+/* =========================================================================
+   PRODUKTE — hier bearbeiten. price=€ Verkaufspreis. img=Datei in /images (oder null → emoji).
+   age:true = ab 18.  Tabak & Vapes bewusst ohne Markenfoto (Werbeverbot DE).
+   ========================================================================= */
+const PRODUCTS = [
+  // === BESTSELLER: Flerbar Einweg-Vapes (12,25 €) — alle Sorten ===
+  {id:'fb-mango',cat:'Vapes & Tabak',name:'Flerbar Einweg · Mango Ice',price:12.25,img:'fb-mango.jpg',emoji:'🥭',age:true},
+  {id:'fb-blueberry',cat:'Vapes & Tabak',name:'Flerbar Einweg · Blueberry',price:12.25,img:'fb-blueberry.jpg',emoji:'🫐',age:true},
+  {id:'fb-watermelon',cat:'Vapes & Tabak',name:'Flerbar Einweg · Watermelon Ice',price:12.25,img:'fb-watermelon.jpg',emoji:'🍉',age:true},
+  {id:'fb-bluerazz',cat:'Vapes & Tabak',name:'Flerbar Einweg · Blue Razz',price:12.25,img:'fb-bluerazz.jpg',emoji:'🫐',age:true},
+  {id:'fb-banana',cat:'Vapes & Tabak',name:'Flerbar Einweg · Banana Ice',price:12.25,img:'fb-banana.jpg',emoji:'🍌',age:true},
+  {id:'fb-cola',cat:'Vapes & Tabak',name:'Flerbar Einweg · Cola',price:12.25,img:'fb-cola.jpg',emoji:'🥤',age:true},
+  {id:'fb-grape',cat:'Vapes & Tabak',name:'Flerbar Einweg · Grape',price:12.25,img:'fb-grape.jpg',emoji:'🍇',age:true},
+  {id:'fb-peach',cat:'Vapes & Tabak',name:'Flerbar Einweg · Peach Ice',price:12.25,img:'fb-peach.jpg',emoji:'🍑',age:true},
+  {id:'fb-strawberry',cat:'Vapes & Tabak',name:'Flerbar Einweg · Strawberry Kiss',price:12.25,img:'fb-strawberry.jpg',emoji:'🍓',age:true},
+  {id:'fb-mint',cat:'Vapes & Tabak',name:'Flerbar Einweg · Fresh Mint',price:12.25,img:'fb-mint.jpg',emoji:'🌿',age:true},
+  {id:'fb-cherry',cat:'Vapes & Tabak',name:'Flerbar Einweg · Cherry',price:12.25,img:'fb-cherry.jpg',emoji:'🍒',age:true},
+  {id:'fb-kiwi',cat:'Vapes & Tabak',name:'Flerbar Einweg · Kiwi Passion Guava',price:12.25,img:'fb-kiwi.jpg',emoji:'🥝',age:true},
+
+  // === Flerbar Liquid · Nikotinsalz 10 ml für Pod-Systeme (11,25 €) — alle Sorten ===
+  {id:'fl-watermelon',cat:'Vapes & Tabak',name:'Flerbar Liquid · Pink Watermelon',price:11.25,img:'fl-watermelon.jpg',emoji:'🍉',age:true},
+  {id:'fl-strawberry',cat:'Vapes & Tabak',name:'Flerbar Liquid · Strawberry Ice',price:11.25,img:'fl-strawberry.jpg',emoji:'🍓',age:true},
+  {id:'fl-peach',cat:'Vapes & Tabak',name:'Flerbar Liquid · Peach Ice',price:11.25,img:'fl-peach.jpg',emoji:'🍑',age:true},
+  {id:'fl-grape',cat:'Vapes & Tabak',name:'Flerbar Liquid · Grape',price:11.25,img:'fl-grape.jpg',emoji:'🍇',age:true},
+  {id:'fl-mixed',cat:'Vapes & Tabak',name:'Flerbar Liquid · Mixed Fruit',price:11.25,img:'fl-mixed.jpg',emoji:'🍹',age:true},
+  {id:'fl-menthol',cat:'Vapes & Tabak',name:'Flerbar Liquid · Menthol',price:11.25,img:'fl-menthol.jpg',emoji:'❄️',age:true},
+  {id:'fl-bluerazz',cat:'Vapes & Tabak',name:'Flerbar Liquid · Blue Razz',price:11.25,img:'fl-bluerazz.jpg',emoji:'🫐',age:true},
+  {id:'fl-cherrycola',cat:'Vapes & Tabak',name:'Flerbar Liquid · Cherry Cola',price:11.25,img:'fl-cherrycola.jpg',emoji:'🍒',age:true},
+  {id:'fl-pineapple',cat:'Vapes & Tabak',name:'Flerbar Liquid · Pineapple Ice',price:11.25,img:'fl-pineapple.jpg',emoji:'🍍',age:true},
+  {id:'fl-orange',cat:'Vapes & Tabak',name:'Flerbar Liquid · Orange Explosion',price:11.25,img:'fl-orange.jpg',emoji:'🍊',age:true},
+
+  // === Tabak & Zubehör ===
+  {id:'pod',cat:'Vapes & Tabak',name:'Pod-System Gerät (Mehrweg)',price:19.95,img:'pod.jpg',emoji:'💨',age:true},
+  {id:'cig',cat:'Vapes & Tabak',name:'Zigaretten (Packung)',price:8.50,img:null,emoji:'🚬',age:true},
+  {id:'tob',cat:'Vapes & Tabak',name:'Drehtabak',price:9.50,img:null,emoji:'🍂',age:true},
+
+  // Getränke
+  {id:'cola',cat:'Getränke',name:'Coca-Cola 0,33 l',price:2.00,img:'cola.jpg',emoji:'🥤'},
+  {id:'colazero',cat:'Getränke',name:'Coca-Cola Zero 0,33 l',price:2.00,img:'cola-zero.jpg',emoji:'🥤'},
+  {id:'colaliter',cat:'Getränke',name:'Coca-Cola 1 l',price:1.79,img:'coca_cola.jpg',emoji:'🥤'},
+  {id:'fanta',cat:'Getränke',name:'Fanta Orange 0,33 l',price:2.00,img:'fanta.jpg',emoji:'🍊'},
+  {id:'sprite',cat:'Getränke',name:'Sprite 0,33 l',price:2.00,img:'sprite.jpg',emoji:'🥤'},
+  {id:'mezzo',cat:'Getränke',name:'Mezzo Mix 0,33 l',price:2.10,img:'mezzomix.jpg',emoji:'🥤'},
+  {id:'spezi',cat:'Getränke',name:'Spezi 1 l',price:1.39,img:'spezi.jpg',emoji:'🥤'},
+  {id:'redbull',cat:'Getränke',name:'Red Bull 0,25 l',price:2.50,img:'redbull.jpg',emoji:'⚡'},
+  {id:'monster',cat:'Getränke',name:'Monster Energy 0,5 l',price:2.80,img:'monster.jpg',emoji:'⚡'},
+  {id:'pepsi',cat:'Getränke',name:'Pepsi 0,33 l',price:2.00,img:'pepsi.jpg',emoji:'🥤'},
+  {id:'pepsimax',cat:'Getränke',name:'Pepsi Max 0,33 l',price:2.00,img:'pepsimax.jpg',emoji:'🥤'},
+  {id:'sevenup',cat:'Getränke',name:'7Up 0,33 l',price:2.00,img:'sevenup.jpg',emoji:'🥤'},
+  {id:'mtndew',cat:'Getränke',name:'Mountain Dew 0,5 l',price:2.20,img:'mtndew.jpg',emoji:'🥤'},
+  {id:'drpepper',cat:'Getränke',name:'Dr Pepper 0,33 l',price:2.20,img:'drpepper.jpg',emoji:'🥤'},
+  {id:'colacherry',cat:'Getränke',name:'Coca-Cola Cherry 0,33 l',price:2.10,img:'colacherry.jpg',emoji:'🍒'},
+  {id:'fantaexotic',cat:'Getränke',name:'Fanta Exotic 0,33 l',price:2.00,img:'fantaexotic.jpg',emoji:'🍍'},
+  {id:'fritzkola',cat:'Getränke',name:'fritz-kola 0,33 l',price:1.99,img:'fritz-kola.jpg',emoji:'🥤'},
+  {id:'africola',cat:'Getränke',name:'Afri Cola 0,33 l',price:1.99,img:'afri-cola.jpg',emoji:'🥤'},
+  {id:'schweppestonic',cat:'Getränke',name:'Schweppes Tonic Water',price:1.80,img:'schweppes-tonic.jpg',emoji:'🥤'},
+  {id:'schweppesbl',cat:'Getränke',name:'Schweppes Bitter Lemon',price:1.80,img:'schweppes-bitterlemon.jpg',emoji:'🍋'},
+  {id:'clubmate',cat:'Getränke',name:'Club-Mate 0,5 l',price:1.99,img:'club-mate.jpg',emoji:'🧉'},
+  {id:'rockstar',cat:'Getränke',name:'Rockstar Energy 0,5 l',price:1.99,img:'rockstar.jpg',emoji:'⚡'},
+  {id:'effect',cat:'Getränke',name:'Effect Energy 0,33 l',price:1.49,img:'effect.jpg',emoji:'⚡'},
+  {id:'rbsugarfree',cat:'Getränke',name:'Red Bull Sugarfree 0,25 l',price:2.50,img:'redbull-sugarfree.jpg',emoji:'⚡'},
+  {id:'water',cat:'Getränke',name:'Wasser still 0,5 l',price:1.50,img:'water.jpg',emoji:'💧'},
+  {id:'sparkling',cat:'Getränke',name:'Wasser sprudel',price:1.80,img:'sparkling.jpg',emoji:'💧'},
+  {id:'gerolsteiner',cat:'Getränke',name:'Gerolsteiner Medium 0,75 l',price:0.85,img:'gerolsteiner.jpg',emoji:'💧'},
+  {id:'volvic',cat:'Getränke',name:'Volvic Naturelle 1,5 l',price:1.29,img:'volvic.jpg',emoji:'💧'},
+
+  // Säfte & Eistee
+  {id:'apfelsaft',cat:'Säfte & Eistee',name:'Apfelsaft 1 l',price:1.49,img:'apfelsaft.jpg',emoji:'🧃'},
+  {id:'orangensaft',cat:'Säfte & Eistee',name:'Orangensaft 1 l',price:1.99,img:'orangensaft.jpg',emoji:'🧃'},
+  {id:'multivit',cat:'Säfte & Eistee',name:'Multivitaminsaft 1 l',price:2.49,img:'multivitaminsaft.jpg',emoji:'🧃'},
+  {id:'arizona',cat:'Säfte & Eistee',name:'AriZona Eistee',price:2.20,img:'arizona.jpg',emoji:'🧃'},
+  {id:'lipton',cat:'Säfte & Eistee',name:'Lipton Eistee Pfirsich 1,5 l',price:1.79,img:'lipton_eistee_pfirsich.jpg',emoji:'🧃'},
+  {id:'bionade',cat:'Säfte & Eistee',name:'Bionade 0,5 l',price:1.19,img:'bionade.jpg',emoji:'🧃'},
+  {id:'capri',cat:'Säfte & Eistee',name:'Capri-Sun 10er',price:2.99,img:'capri_sun.jpg',emoji:'🧃'},
+  {id:'granini',cat:'Säfte & Eistee',name:'Granini Orange 1 l',price:2.49,img:'granini-orange.jpg',emoji:'🧃'},
+  {id:'hohesc',cat:'Säfte & Eistee',name:'Hohes C Orange 1 l',price:2.29,img:'hohes-c.jpg',emoji:'🍊'},
+  {id:'traubensaft',cat:'Säfte & Eistee',name:'Traubensaft 1 l',price:2.29,img:'traubensaft.jpg',emoji:'🍇'},
+  {id:'punica',cat:'Säfte & Eistee',name:'Punica Multivitamin 1 l',price:1.79,img:'punica.jpg',emoji:'🧃'},
+  {id:'vioschorle',cat:'Säfte & Eistee',name:'Apfelschorle 0,5 l',price:1.50,img:'vio-schorle.jpg',emoji:'🍎'},
+  {id:'pfanner',cat:'Säfte & Eistee',name:'Pfanner Eistee Zitrone 2 l',price:1.49,img:'pfanner-eistee.jpg',emoji:'🧃'},
+  {id:'fuzetea',cat:'Säfte & Eistee',name:'Fuze Tea 1 l',price:1.79,img:'fuze-tea.jpg',emoji:'🧃'},
+
+  // Bier, Wein & Spirituosen (ab 18)
+  {id:'krombacher',cat:'Bier, Wein & Spirituosen',name:'Krombacher Pils 0,5 l',price:1.49,img:'krombacher.jpg',emoji:'🍺',age:true},
+  {id:'becks',cat:'Bier, Wein & Spirituosen',name:"Beck's 0,33 l",price:1.49,img:'becks.jpg',emoji:'🍺',age:true},
+  {id:'veltins',cat:'Bier, Wein & Spirituosen',name:'Veltins 0,5 l',price:1.49,img:'veltins.jpg',emoji:'🍺',age:true},
+  {id:'warsteiner',cat:'Bier, Wein & Spirituosen',name:'Warsteiner 0,5 l',price:1.49,img:'warsteiner.jpg',emoji:'🍺',age:true},
+  {id:'erdinger',cat:'Bier, Wein & Spirituosen',name:'Erdinger Weißbier 0,5 l',price:1.49,img:'erdinger-weizen.jpg',emoji:'🍺',age:true},
+  {id:'radler',cat:'Bier, Wein & Spirituosen',name:'Radler 0,5 l',price:0.99,img:'radler.jpg',emoji:'🍺',age:true},
+  {id:'rotwein',cat:'Bier, Wein & Spirituosen',name:'Rotwein 0,75 l',price:5.99,img:'rotwein.jpg',emoji:'🍷',age:true},
+  {id:'weisswein',cat:'Bier, Wein & Spirituosen',name:'Weißwein 0,75 l',price:5.49,img:'weisswein.jpg',emoji:'🍷',age:true},
+  {id:'sekt',cat:'Bier, Wein & Spirituosen',name:'Rotkäppchen Sekt',price:4.49,img:'sekt-rotkaeppchen.jpg',emoji:'🍾',age:true},
+  {id:'jaeger',cat:'Bier, Wein & Spirituosen',name:'Jägermeister 0,7 l',price:12.99,img:'jaegermeister.jpg',emoji:'🥃',age:true},
+  {id:'wodka',cat:'Bier, Wein & Spirituosen',name:'Wodka Gorbatschow 0,7 l',price:9.99,img:'wodka-gorbatschow.jpg',emoji:'🥃',age:true},
+  {id:'aperol',cat:'Bier, Wein & Spirituosen',name:'Aperol 0,7 l',price:11.99,img:'aperol.jpg',emoji:'🍹',age:true},
+
+  // Snacks & Chips
+  {id:'pringles',cat:'Snacks & Chips',name:'Pringles Original',price:3.00,img:'pringles.jpg',emoji:'🥔'},
+  {id:'lays',cat:'Snacks & Chips',name:"Lay's Chips",price:2.50,img:'lays.jpg',emoji:'🥔'},
+
+  // Süßigkeiten
+  {id:'haribo',cat:'Süßigkeiten',name:'Haribo Goldbären',price:2.20,img:'haribo.jpg',emoji:'🐻'},
+  {id:'milka',cat:'Süßigkeiten',name:'Milka Tafel',price:1.80,img:'milka.jpg',emoji:'🍫'},
+  {id:'snickers',cat:'Süßigkeiten',name:'Snickers',price:1.20,img:'snickers.jpg',emoji:'🍫'},
+  {id:'mms',cat:'Süßigkeiten',name:"M&M's Peanut",price:2.00,img:'mms.jpg',emoji:'🍬'},
+  {id:'kinderriegel',cat:'Süßigkeiten',name:'Kinder Riegel',price:2.29,img:'kinder-riegel.jpg',emoji:'🍫'},
+  {id:'kinderschoko',cat:'Süßigkeiten',name:'Kinder Schokolade',price:1.49,img:'kinder-schokolade.jpg',emoji:'🍫'},
+  {id:'toblerone',cat:'Süßigkeiten',name:'Toblerone',price:2.49,img:'toblerone.jpg',emoji:'🍫'},
+  {id:'oreo',cat:'Süßigkeiten',name:'Oreo Kekse',price:1.79,img:'oreo-kekse.jpg',emoji:'🍪'},
+  {id:'duplo',cat:'Süßigkeiten',name:'Duplo',price:0.69,img:'duplo.jpg',emoji:'🍫'},
+  {id:'ferrero',cat:'Süßigkeiten',name:'Ferrero Rocher',price:3.99,img:'ferrero-rocher.jpg',emoji:'🍫'},
+  {id:'ritter',cat:'Süßigkeiten',name:'Ritter Sport',price:1.49,img:'ritter-sport.jpg',emoji:'🍫'},
+  {id:'mentos',cat:'Süßigkeiten',name:'Mentos',price:0.99,img:'mentos.jpg',emoji:'🍬'},
+
+  // Milch & Käse
+  {id:'milch',cat:'Milch & Käse',name:'Frische Vollmilch 1 l',price:1.29,img:'milch-1l.jpg',emoji:'🥛'},
+  {id:'butter',cat:'Milch & Käse',name:'Butter 250 g',price:2.39,img:'butter-250g.jpg',emoji:'🧈'},
+  {id:'joghurt',cat:'Milch & Käse',name:'Müller Joghurt',price:0.69,img:'mueller-joghurt.jpg',emoji:'🥛'},
+  {id:'quark',cat:'Milch & Käse',name:'Speisequark 500 g',price:1.09,img:'speisequark-500g.jpg',emoji:'🥛'},
+  {id:'gouda',cat:'Milch & Käse',name:'Gouda Scheiben',price:2.29,img:'gouda-scheiben.jpg',emoji:'🧀'},
+  {id:'eier',cat:'Milch & Käse',name:'Eier 10er',price:2.79,img:'eier-10er.jpg',emoji:'🥚'},
+  {id:'sahne',cat:'Milch & Käse',name:'Schlagsahne 200 g',price:1.09,img:'schlagsahne-200g.jpg',emoji:'🥛'},
+  {id:'philadelphia',cat:'Milch & Käse',name:'Philadelphia Frischkäse',price:2.19,img:'philadelphia-frischkaese.jpg',emoji:'🧀'},
+
+  // Brot & Backwaren
+  {id:'toast',cat:'Brot & Backwaren',name:'Golden Toast',price:1.49,img:'toast.jpg',emoji:'🍞'},
+  {id:'vollkornbrot',cat:'Brot & Backwaren',name:'Vollkornbrot',price:1.45,img:'vollkornbrot.jpg',emoji:'🍞'},
+  {id:'croissant',cat:'Brot & Backwaren',name:'Croissants 8er',price:2.99,img:'croissant.jpg',emoji:'🥐'},
+  {id:'knaecke',cat:'Brot & Backwaren',name:'Knäckebrot',price:1.29,img:'knaeckebrot.jpg',emoji:'🍘'},
+  {id:'zwieback',cat:'Brot & Backwaren',name:'Zwieback',price:1.49,img:'zwieback.jpg',emoji:'🍘'},
+  {id:'laugenbrezel',cat:'Brot & Backwaren',name:'Laugenbrezeln 8er',price:1.99,img:'laugenbrezel.jpg',emoji:'🥨'},
+  {id:'broetchen',cat:'Brot & Backwaren',name:'Mehrkornbrötchen',price:3.49,img:'broetchen.jpg',emoji:'🥖'},
+
+  // Obst & Gemüse
+  {id:'banane',cat:'Obst & Gemüse',name:'Bananen',price:0.30,img:'banane.jpg',emoji:'🍌'},
+  {id:'apfel',cat:'Obst & Gemüse',name:'Äpfel 1 kg',price:2.49,img:'apfel.jpg',emoji:'🍎'},
+  {id:'tomaten',cat:'Obst & Gemüse',name:'Tomaten 500 g',price:1.99,img:'tomaten.jpg',emoji:'🍅'},
+  {id:'gurke',cat:'Obst & Gemüse',name:'Salatgurke',price:0.89,img:'salatgurke.jpg',emoji:'🥒'},
+  {id:'zwiebeln',cat:'Obst & Gemüse',name:'Zwiebeln 1 kg',price:1.49,img:'zwiebeln.jpg',emoji:'🧅'},
+  {id:'kartoffeln',cat:'Obst & Gemüse',name:'Kartoffeln 2,5 kg',price:3.49,img:'kartoffeln.jpg',emoji:'🥔'},
+  {id:'karotten',cat:'Obst & Gemüse',name:'Karotten 1 kg',price:1.29,img:'karotten.jpg',emoji:'🥕'},
+  {id:'paprika',cat:'Obst & Gemüse',name:'Paprika rot',price:0.69,img:'paprika_rot.jpg',emoji:'🫑'},
+  {id:'zitronen',cat:'Obst & Gemüse',name:'Zitronen',price:0.40,img:'zitronen.jpg',emoji:'🍋'},
+  {id:'kopfsalat',cat:'Obst & Gemüse',name:'Kopfsalat',price:0.99,img:'kopfsalat.jpg',emoji:'🥬'},
+
+  // Tiefkühl & Eis
+  {id:'pizza',cat:'Tiefkühl & Eis',name:'Dr. Oetker Pizza',price:3.49,img:'pizza-margherita.jpg',emoji:'🍕'},
+  {id:'pommes',cat:'Tiefkühl & Eis',name:'Pommes Frites',price:2.49,img:'pommes-frites.jpg',emoji:'🍟'},
+  {id:'benjerry',cat:'Tiefkühl & Eis',name:"Ben & Jerry's",price:5.99,img:'ben-jerrys-cookie-dough.jpg',emoji:'🍨'},
+  {id:'magnum',cat:'Tiefkühl & Eis',name:'Magnum',price:3.49,img:'magnum-double-chocolate.jpg',emoji:'🍦'},
+  {id:'fisch',cat:'Tiefkühl & Eis',name:'Iglo Fischstäbchen',price:3.99,img:'iglo-fischstaebchen.jpg',emoji:'🐟'},
+  {id:'tkerbsen',cat:'Tiefkühl & Eis',name:'TK Erbsen',price:1.49,img:'tiefkuehl-erbsen.jpg',emoji:'🟢'},
+  {id:'cornetto',cat:'Tiefkühl & Eis',name:'Cornetto Vanille',price:2.99,img:'cornetto-vanille.jpg',emoji:'🍦'},
+
+  // Frühstück
+  {id:'nutella',cat:'Frühstück',name:'Nutella 450 g',price:2.99,img:'nutella.jpg',emoji:'🍫'},
+  {id:'marmelade',cat:'Frühstück',name:'Erdbeer Konfitüre',price:2.49,img:'marmelade.jpg',emoji:'🍓'},
+  {id:'honig',cat:'Frühstück',name:'Blütenhonig 500 g',price:3.99,img:'honig.jpg',emoji:'🍯'},
+  {id:'cornflakes',cat:'Frühstück',name:"Kellogg's Cornflakes",price:3.49,img:'cornflakes.jpg',emoji:'🥣'},
+  {id:'muesli',cat:'Frühstück',name:'Kölln Müsli',price:2.99,img:'muesli.jpg',emoji:'🥣'},
+  {id:'haferflocken',cat:'Frühstück',name:'Haferflocken',price:1.49,img:'haferflocken.jpg',emoji:'🌾'},
+  {id:'erdnussbutter',cat:'Frühstück',name:'Erdnussbutter',price:2.79,img:'erdnussbutter.jpg',emoji:'🥜'},
+
+  // Nudeln, Reis & Kochen
+  {id:'spaghetti',cat:'Nudeln, Reis & Kochen',name:'Barilla Spaghetti',price:1.79,img:'spaghetti.jpg',emoji:'🍝'},
+  {id:'reis',cat:'Nudeln, Reis & Kochen',name:'Basmati Reis 1 kg',price:3.49,img:'reis.jpg',emoji:'🍚'},
+  {id:'tomatensauce',cat:'Nudeln, Reis & Kochen',name:'Barilla Sugo',price:2.29,img:'tomatensauce.jpg',emoji:'🥫'},
+  {id:'olivenoel',cat:'Nudeln, Reis & Kochen',name:'Olivenöl 500 ml',price:6.99,img:'olivenoel.jpg',emoji:'🫒'},
+  {id:'pesto',cat:'Nudeln, Reis & Kochen',name:'Pesto Genovese',price:2.49,img:'pesto.jpg',emoji:'🌿'},
+  {id:'salz',cat:'Nudeln, Reis & Kochen',name:'Speisesalz',price:0.49,img:'salz.jpg',emoji:'🧂'},
+  {id:'maggi',cat:'Nudeln, Reis & Kochen',name:'Maggi Würze',price:2.99,img:'maggi.jpg',emoji:'🍶'},
+
+  // Konserven
+  {id:'ravioli',cat:'Konserven',name:'Maggi Ravioli',price:1.99,img:'ravioli.jpg',emoji:'🥫'},
+  {id:'mais',cat:'Konserven',name:'Mais Dose',price:1.49,img:'mais.jpg',emoji:'🌽'},
+  {id:'kidney',cat:'Konserven',name:'Kidneybohnen',price:0.99,img:'kidneybohnen.jpg',emoji:'🫘'},
+  {id:'thunfisch',cat:'Konserven',name:'Thunfisch Dose',price:1.79,img:'thunfisch.jpg',emoji:'🐟'},
+  {id:'tomatendose',cat:'Konserven',name:'Geschälte Tomaten',price:0.89,img:'tomaten-dose.jpg',emoji:'🍅'},
+  {id:'erbsenmoehren',cat:'Konserven',name:'Erbsen & Möhren',price:1.19,img:'erbsen_moehren.jpg',emoji:'🥫'},
+  {id:'knorrsuppe',cat:'Konserven',name:'Knorr Tütensuppe',price:0.99,img:'knorr_suppe.jpg',emoji:'🍜'},
+
+  // Kaffee & Tee
+  {id:'jacobs',cat:'Kaffee & Tee',name:'Jacobs Krönung 500 g',price:6.49,img:'jacobs-kaffee.jpg',emoji:'☕'},
+  {id:'nescafe',cat:'Kaffee & Tee',name:'Nescafé Gold',price:7.99,img:'nescafe-gold.jpg',emoji:'☕'},
+  {id:'teekanne',cat:'Kaffee & Tee',name:'Teekanne Pfefferminz',price:2.29,img:'teekanne-pfefferminz.jpg',emoji:'🍵'},
+  {id:'nesquik',cat:'Kaffee & Tee',name:'Nesquik Kakao',price:3.49,img:'nesquik-kakao.jpg',emoji:'🍫'},
+  {id:'nespresso',cat:'Kaffee & Tee',name:'Kaffeekapseln 10er',price:3.99,img:'nespresso-kapseln.jpg',emoji:'☕'},
+  {id:'gruenertee',cat:'Kaffee & Tee',name:'Grüner Tee',price:2.49,img:'gruener-tee.jpg',emoji:'🍵'},
+
+  // Haushalt & Drogerie
+  {id:'toilettenpapier',cat:'Haushalt & Drogerie',name:'Toilettenpapier 8 Rollen',price:3.49,img:'toilettenpapier.jpg',emoji:'🧻'},
+  {id:'kuechenrolle',cat:'Haushalt & Drogerie',name:'Küchenrolle',price:1.99,img:'kuechenrolle.jpg',emoji:'🧻'},
+  {id:'spuelmittel',cat:'Haushalt & Drogerie',name:'Spülmittel',price:1.79,img:'spuelmittel.jpg',emoji:'🧴'},
+  {id:'zahnpasta',cat:'Haushalt & Drogerie',name:'Zahnpasta',price:1.99,img:'zahnpasta.jpg',emoji:'🪥'},
+  {id:'shampoo',cat:'Haushalt & Drogerie',name:'Shampoo',price:3.45,img:'shampoo.jpg',emoji:'🧴'},
+  {id:'taschentuecher',cat:'Haushalt & Drogerie',name:'Taschentücher',price:1.99,img:'taschentuecher.jpg',emoji:'🤧'},
+  {id:'feuerzeug',cat:'Haushalt & Drogerie',name:'Feuerzeug',price:1.29,img:'feuerzeug.jpg',emoji:'🔥'},
+  {id:'batterien',cat:'Haushalt & Drogerie',name:'Batterien AA',price:4.99,img:'batterien.jpg',emoji:'🔋'},
+];
+
+/* === Konfiguration === */
+const WHATSAPP='4915204602931';   // TODO: echte Nummer (49 + Nummer ohne führende 0)
+const FEE=3.49, MIN=10, SMALL_FEE=2;
+const SHELF_ICON={'Vapes & Tabak':'💨','Getränke':'🥤','Säfte & Eistee':'🧃','Bier, Wein & Spirituosen':'🍺','Snacks & Chips':'🥔','Süßigkeiten':'🍫','Milch & Käse':'🧀','Brot & Backwaren':'🥖','Obst & Gemüse':'🥕','Tiefkühl & Eis':'🧊','Frühstück':'🥣','Nudeln, Reis & Kochen':'🍝','Konserven':'🥫','Kaffee & Tee':'☕','Haushalt & Drogerie':'🧻'};
+
+const cart={};
+const euro=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const prod=id=>PRODUCTS.find(p=>p.id===id);
+const slug=c=>'cat-'+c.replace(/[^a-zA-ZäöüÄÖÜ]/g,'').toLowerCase();
+const CATS=[...new Set(PRODUCTS.map(p=>p.cat))];
+
+function tileHtml(p){
+  const pic=`<div class="slot">${p.age?'<span class="age">18+</span>':''}
+    <span class="emoji">${p.emoji}</span>
+    ${p.img?`<img src="images/${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()">`:''}</div>`;
+  return `<div class="tile">${pic}<div class="body">
+    <div class="nm">${p.name}</div><div class="pr">${euro(p.price)}</div>
+    <div class="add" id="add-${p.id}"></div></div></div>`;
+}
+function addControl(p){
+  const q=cart[p.id]||0;
+  if(!q) return `<button class="addbtn" onclick="inc('${p.id}')">${t('add_btn')}</button>`;
+  return `<button onclick="dec('${p.id}')" aria-label="weniger">−</button><span class="n">${q}</span><button onclick="inc('${p.id}')" aria-label="mehr">+</button>`;
+}
+function renderChips(){
+  document.getElementById('chips').innerHTML=CATS.map(c=>`<a href="#${slug(c)}">${SHELF_ICON[c]||''} ${t('cat_'+c)}</a>`).join('');
+}
+function renderCatalog(filter=''){
+  const f=filter.trim().toLowerCase();
+  let html='';
+  for(const c of CATS){
+    const items=PRODUCTS.filter(p=>p.cat===c && (!f || p.name.toLowerCase().includes(f)));
+    if(!items.length) continue;
+    html+=`<div class="shelf" id="${slug(c)}"><div class="shelf-label">${SHELF_ICON[c]||''} ${t('cat_'+c)}<span class="bar"></span></div>
+      <div class="vm-grid">${items.map(tileHtml).join('')}</div></div>`;
+  }
+  const cat=document.getElementById('catalog');
+  cat.innerHTML=html||`<div class="noresult">${t('noresult').replace('{q}',filter)}</div>`;
+  PRODUCTS.forEach(p=>{const el=document.getElementById('add-'+p.id);if(el)el.innerHTML=addControl(p);});
+}
+function inc(id){cart[id]=(cart[id]||0)+1;refresh(id);}
+function dec(id){if(cart[id]){cart[id]--;if(!cart[id])delete cart[id];}refresh(id);}
+function subtotal(){return Object.entries(cart).reduce((s,[id,q])=>s+prod(id).price*q,0);}
+function itemCount(){return Object.values(cart).reduce((s,q)=>s+q,0);}
+function deliveryFee(){const st=subtotal();return st>0&&st<MIN?FEE+SMALL_FEE:FEE;}
+function grandTotal(){return subtotal()>0?subtotal()+deliveryFee():0;}
+function orderLink(){
+  const lines=Object.entries(cart).map(([id,q])=>{const p=prod(id);return `- ${q}x ${p.name} (${euro(p.price*q)})`;});
+  const msg=`Hallo! Ich möchte beim Lieferdienst Bergheim bestellen:\n\n${lines.join('\n')}\n\nZwischensumme: ${euro(subtotal())}\nLieferung: ${euro(deliveryFee())}\nGesamt: ${euro(grandTotal())}\n\nLieferadresse:\nName:\nZahlung: Bar bei Lieferung`;
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+function refresh(id){if(id){const el=document.getElementById('add-'+id);if(el)el.innerHTML=addControl(prod(id));}renderCart();}
+function renderCart(){
+  const body=document.getElementById('cart-body'),count=itemCount();
+  if(!count){body.innerHTML=`<div class="empty">${t('cart_empty')}</div>`;}
+  else{
+    const items=Object.entries(cart).map(([id,q])=>{const p=prod(id);return `<div class="cart-item"><span class="ci-name">${q}× ${p.name}</span><span>${euro(p.price*q)}</span></div>`;}).join('');
+    const st=subtotal();
+    const warn=st<MIN?`<div class="minwarn">${t('min_warn').replace('{MIN}',euro(MIN)).replace('{FEE}',euro(SMALL_FEE))}</div>`:'';
+    body.innerHTML=`${warn}${items}
+      <div class="cart-line"><span>${t('cart_sub')}</span><span>${euro(st)}</span></div>
+      <div class="cart-line"><span>${t('cart_del')}</span><span>${euro(deliveryFee())}</span></div>
+      <div class="cart-total"><span>${t('cart_total')}</span><span>${euro(grandTotal())}</span></div>
+      <a class="btn btn-wa btn-lg" style="width:100%;justify-content:center" href="${orderLink()}" target="_blank" rel="noopener">${t('cart_btn')}</a>
+      <p class="muted" style="font-size:12px;text-align:center;margin:10px 0 0">${t('cart_addrhint')}</p>`;
+  }
+  const mc=document.getElementById('mobile-cart');
+  mc.style.display=count>0?'block':'none';
+  document.getElementById('m-total').textContent=euro(grandTotal());
+  document.getElementById('m-count').textContent=count+' '+t('items_word');
+  document.getElementById('m-order').href=orderLink();
+}
+
+/* Custom HIT shopping list → WhatsApp */
+function updateListLink(){
+  const txt=document.getElementById('listText').value.trim();
+  const budget=document.getElementById('listBudget').value.trim();
+  let msg='Hallo! Bitte für mich im HIT-Markt einkaufen:\n\n'+(txt||'(meine Einkaufsliste)');
+  if(budget) msg+=`\n\nBudget: ca. ${budget} €`;
+  msg+='\n\nLieferadresse:\nName:\nZahlung: Bar bei Lieferung (HIT-Preis + Service 15%, mind. 3 € + Lieferung)';
+  document.getElementById('listSend').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+
+/* init */
+renderChips();
+renderCatalog();
+renderCart();
+updateListLink();
+document.getElementById('search').addEventListener('input',e=>renderCatalog(e.target.value));
+document.getElementById('listText').addEventListener('input',updateListLink);
+// re-render dynamic content when language changes
+window.addEventListener('langchange',()=>{renderChips();renderCatalog(document.getElementById('search').value);renderCart();});
+document.getElementById('listBudget').addEventListener('input',updateListLink);
+</script>
+</body>
+</html>

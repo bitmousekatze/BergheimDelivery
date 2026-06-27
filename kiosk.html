@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk eintragen – Lieferdienst Bergheim für Kiosk-Betreiber</title>
+<meta name="description" content="Du betreibst einen Kiosk in Bergheim? Trag deinen Laden beim Lieferdienst Bergheim ein und erreiche neue Kunden – ohne Vorkosten. In 2 Minuten eingetragen.">
+<link rel="canonical" href="https://lieferdienst-bergheim.de/kiosk.html">
+<meta name="theme-color" content="#10b981">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kiosk eintragen – Lieferdienst Bergheim">
+<meta property="og:description" content="Mehr Umsatz ohne Vorkosten: Trag deinen Bergheimer Kiosk in 2 Minuten ein.">
+<meta property="og:url" content="https://lieferdienst-bergheim.de/kiosk.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛵</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="logo">🛵</span> Lieferdienst Bergheim</a>
+    <button class="nav-toggle" aria-label="Menü" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="nav">
+      <a href="shop.html" data-i18n="nav_shop">Shop</a>
+      <a href="index.html#so-gehts" data-i18n="nav_how">So geht's</a>
+      <a href="pakete.html" data-i18n="nav_parcels">Pakete</a>
+      <a href="kiosk.html" data-i18n="nav_kiosk">Für Kioske</a>
+      <button class="lang-toggle" onclick="toggleLang()">🌐 EN</button>
+      <a class="btn btn-green" href="shop.html" style="padding:9px 16px;font-size:14px" data-i18n="nav_order">🛒 Bestellen</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" style="padding:56px 0 48px">
+  <div class="wrap center">
+    <span class="pill" data-i18n="ks_pill">🏪 Für Kiosk-Betreiber</span>
+    <h1 data-i18n="ks_h1">Mehr Umsatz – ohne Vorkosten.</h1>
+    <p class="tagline" data-i18n="ks_tagline">Wir liefern deine Waren an Kunden, die sonst nicht zu dir kämen. Du behältst deine Preise und zahlst nichts im Voraus – wir verdienen über die Liefergebühr der Kunden.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid cols-3" style="margin-bottom:44px">
+      <div class="card"><div class="ico">💶</div><h3>Keine Vorkosten</h3><p>Du zahlst nichts, um dabei zu sein. Kein Risiko, kein Abo.</p></div>
+      <div class="card"><div class="ico">📈</div><h3>Neue Kunden</h3><p>Wir erreichen Leute, die nicht selbst vorbeikommen können oder wollen.</p></div>
+      <div class="card"><div class="ico">🪟</div><h3>Kostenlose Werbung</h3><p>Du bekommst einen „Geliefert von"-Aufkleber fürs Schaufenster und einen Eintrag auf der Website.</p></div>
+    </div>
+
+    <div class="formcard">
+      <h2 style="text-align:center" data-i18n="ks_form_h">Kiosk eintragen</h2>
+      <p class="center muted" style="margin-top:-6px" data-i18n="ks_form_sub">In 2 Minuten erledigt. Wir melden uns persönlich bei dir.</p>
+
+      <!-- TODO: Formspree-ID eintragen (formspree.io → kostenloses Konto → Form anlegen) -->
+      <form action="https://formspree.io/f/XXXXXXXX" method="POST">
+        <div class="field">
+          <label for="shop">Name des Kiosks *</label>
+          <input id="shop" name="Kiosk" type="text" required placeholder="z. B. Kiosk am Markt">
+        </div>
+        <div class="field">
+          <label for="adresse">Adresse *</label>
+          <input id="adresse" name="Adresse" type="text" required placeholder="Straße, Nr., PLZ Bergheim">
+        </div>
+        <div class="field">
+          <label for="inhaber">Dein Name *</label>
+          <input id="inhaber" name="Inhaber" type="text" required placeholder="Vor- und Nachname">
+        </div>
+        <div class="field">
+          <label for="tel">Telefon / WhatsApp *</label>
+          <input id="tel" name="Telefon" type="tel" required placeholder="0151 ...">
+        </div>
+        <div class="field">
+          <label for="zeiten">Öffnungszeiten</label>
+          <input id="zeiten" name="Oeffnungszeiten" type="text" placeholder="z. B. Mo–So 8–22 Uhr">
+        </div>
+        <div class="field">
+          <label>Was verkaufst du?</label>
+          <div class="checks">
+            <label><input type="checkbox" name="Sortiment" value="Tabak"> Tabak</label>
+            <label><input type="checkbox" name="Sortiment" value="Getränke"> Getränke</label>
+            <label><input type="checkbox" name="Sortiment" value="Snacks"> Snacks</label>
+            <label><input type="checkbox" name="Sortiment" value="Alkohol"> Alkohol</label>
+            <label><input type="checkbox" name="Sortiment" value="Lotto"> Lotto</label>
+            <label><input type="checkbox" name="Sortiment" value="Sonstiges"> Sonstiges</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="paket">Hast du eine Paketstation / Paketannahme?</label>
+          <select id="paket" name="Paketstation">
+            <option value="Nein">Nein</option>
+            <option value="Ja">Ja</option>
+            <option value="Weiß nicht">Weiß nicht</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mehr">Noch etwas?</label>
+          <textarea id="mehr" name="Nachricht" rows="3" placeholder="Optional – alles, was wir wissen sollten"></textarea>
+        </div>
+        <div class="field">
+          <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;background:var(--soft);padding:12px 14px;border-radius:10px;border:1px solid var(--line);cursor:pointer">
+            <input type="checkbox" name="Preismodell_akzeptiert" value="Ja" required style="width:auto;margin-top:3px">
+            <span>Ich bin mit dem Liefer- und Preismodell einverstanden: Lieferdienst Bergheim liefert meine Waren an Kunden und berechnet eine Liefergebühr sowie eine kleine Servicepauschale. Ich behalte meine regulären Preise und zahle keine Vorkosten. *</span>
+          </label>
+        </div>
+        <button class="btn btn-green btn-lg" type="submit" style="width:100%;justify-content:center">🏪 Kiosk eintragen</button>
+      </form>
+
+      <p class="center muted" style="margin:18px 0 0;font-size:14px">Lieber direkt schreiben? <a href="https://wa.me/4915204602931?text=Hallo!%20Ich%20m%C3%B6chte%20meinen%20Kiosk%20eintragen." target="_blank" rel="noopener"><b>Per WhatsApp melden →</b></a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="legal">© 2026 Lieferdienst Bergheim · <a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
