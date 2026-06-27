@@ -28,11 +28,9 @@ Die Abteilung **„Vapes & Tabak"** steht bewusst vorn und ist breit aufgestellt
 
 ## ✅ Status & noch auszufüllen (Platzhalter)
 - [x] **WhatsApp-Nummer** eingetragen: `4915204602931` (alle Seiten + Shop-Script + JSON-LD).
-- [ ] **Impressum** (`impressum.html`): alle `PLATZHALTER`-Felder mit echten Daten füllen — **gesetzlich Pflicht**.
-- [ ] **Datenschutz** (`datenschutz.html`): Platzhalter prüfen.
-- [ ] **Kiosk-Formular** (`kiosk.html`): Formspree-ID eintragen → `https://formspree.io/f/XXXXXXXX`
-      (kostenloses Konto auf [formspree.io](https://formspree.io), Formular anlegen, ID kopieren).
-      Der WhatsApp-Link darunter funktioniert sofort.
+- [x] **Impressum** (`impressum.html`): echte Daten eingetragen (Joel Diekmann, Bergheim, §19 UStG).
+- [x] **Datenschutz** (`datenschutz.html`): ausgefüllt (Verantwortlicher, WhatsApp/Meta, Formspree, Vercel-Hosting, LDI NRW).
+- [x] **Kiosk-Formular** (`kiosk.html`): Formspree-ID `xpqgdbyk` eingetragen. Kontakt-E-Mail: bitmousekatze@gmail.com.
 - [ ] **`og.png`** (1200×630) für schöne Vorschau beim Teilen — optional.
 - [ ] **Preise prüfen** im Shop (`PRODUCTS`-Array in `shop.html`): Getränke/Snacks sind HIT/REWE-Beispielwerte.
       Liefergebühr/Mindestbestellwert stehen darunter als `FEE` / `MIN`.
