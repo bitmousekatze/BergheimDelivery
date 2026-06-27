@@ -81,6 +81,35 @@
     .mobile-cart .sum{font-weight:800;color:var(--ink)}
     .section{padding-bottom:120px}
   }
+
+  /* === Checkout modal === */
+  .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(3px);z-index:200;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:22px 14px}
+  .modal-overlay.open{display:flex}
+  .modal{background:#fff;border-radius:20px;max-width:470px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.4);padding:22px 22px 24px;margin:auto;position:relative}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .modal-head h2{margin:0;font-size:21px}
+  .modal-close{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-size:18px;cursor:pointer;color:var(--ink);line-height:1}
+  .co-sum{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+  .co-sum .ci{display:flex;justify-content:space-between;padding:3px 0;color:var(--body)}
+  .co-sum .tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;color:var(--ink);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+  .co-label{font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+  .co-field{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;font-size:15px;font-family:inherit;margin-bottom:9px;background:#fff;color:var(--ink)}
+  .pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pay-method{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;font-weight:700;font-size:14px;background:#fff;color:var(--ink);transition:.12s}
+  .pay-method:hover{border-color:var(--green)}
+  .pay-method.sel{border-color:var(--green);background:#ecfdf5;color:var(--green-d)}
+  .pay-method .pm-ico{font-size:18px}
+  .pay-detail{margin-top:12px}
+  .pay-detail .note{font-size:13.5px;color:var(--body);margin:0 0 9px}
+  .addr-box{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px dashed var(--line);border-radius:11px;padding:10px 12px;margin-bottom:9px}
+  .addr-box code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;color:var(--ink);flex:1;line-height:1.45}
+  .copy-btn{flex:0 0 auto;border:0;background:var(--green);color:#fff;font-weight:800;font-size:12px;padding:8px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
+  .copy-btn:hover{background:var(--green-d)}
+  .qr-wrap{text-align:center;margin:6px 0 10px}
+  .qr-wrap img{width:160px;height:160px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
+  .btc-warn{background:#fef3c7;color:#92400e;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;margin:4px 0 10px}
+  .co-send{width:100%;justify-content:center;margin-top:18px}
+  .co-err{color:#dc2626;font-size:13px;font-weight:600;text-align:center;margin:10px 0 0;min-height:1px}
 </style>
 </head>
 <body>
@@ -151,7 +180,31 @@
 <div class="mobile-cart" id="mobile-cart" style="display:none">
   <div class="row">
     <div><div class="sum" id="m-total">0,00 €</div><div class="muted" style="font-size:12px" id="m-count">0 Artikel</div></div>
-    <a class="btn btn-wa" id="m-order" href="#">💬 Bestellen</a>
+    <button class="btn btn-wa" id="m-order" onclick="openCheckout()" data-i18n="co_checkout">Zur Kasse</button>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal-overlay" id="checkout" onclick="if(event.target===this)closeCheckout()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 data-i18n="co_title">Kasse</h2>
+      <button class="modal-close" onclick="closeCheckout()" aria-label="Schließen">✕</button>
+    </div>
+    <div class="co-sum" id="co-sum"></div>
+
+    <div class="co-label" data-i18n="co_delivery">Lieferdaten</div>
+    <input class="co-field" id="co-name" autocomplete="name" data-i18n-ph="co_name_ph" placeholder="Name">
+    <input class="co-field" id="co-addr" autocomplete="street-address" data-i18n-ph="co_addr_ph" placeholder="Straße, Hausnr., Etage">
+    <input class="co-field" id="co-phone" type="tel" autocomplete="tel" data-i18n-ph="co_phone_ph" placeholder="Telefon">
+
+    <div class="co-label" data-i18n="co_pay">Zahlung im Voraus</div>
+    <p style="font-size:13px;color:var(--muted);margin:-4px 0 10px" data-i18n="co_pay_sub">Bezahl per PayPal oder Krypto. Wir liefern, sobald die Zahlung da ist.</p>
+    <div class="pay-methods" id="pay-methods"></div>
+    <div class="pay-detail" id="pay-detail"></div>
+
+    <a class="btn btn-wa btn-lg co-send" id="co-send" href="#" onclick="return sendFinalOrder()" data-i18n="co_send">Bezahlt? Bestellung senden</a>
+    <div class="co-err" id="co-err"></div>
   </div>
 </div>
 
@@ -423,14 +476,13 @@ function renderCart(){
       <div class="cart-line"><span>${t('cart_sub')}</span><span>${euro(st)}</span></div>
       <div class="cart-line"><span>${t('cart_del')}</span><span>${euro(deliveryFee())}</span></div>
       <div class="cart-total"><span>${t('cart_total')}</span><span>${euro(grandTotal())}</span></div>
-      <a class="btn btn-wa btn-lg" style="width:100%;justify-content:center" href="${orderLink()}" target="_blank" rel="noopener">${t('cart_btn')}</a>
+      <button class="btn btn-wa btn-lg" style="width:100%;justify-content:center" onclick="openCheckout()">${t('co_checkout')}</button>
       <p class="muted" style="font-size:12px;text-align:center;margin:10px 0 0">${t('cart_addrhint')}</p>`;
   }
   const mc=document.getElementById('mobile-cart');
   mc.style.display=count>0?'block':'none';
   document.getElementById('m-total').textContent=euro(grandTotal());
   document.getElementById('m-count').textContent=count+' '+t('items_word');
-  document.getElementById('m-order').href=orderLink();
 }
 
 /* Custom HIT shopping list → WhatsApp */
@@ -443,6 +495,81 @@ function updateListLink(){
   document.getElementById('listSend').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
+/* ===== Checkout (prepay: PayPal / Krypto) ===== */
+const PAYPAL_EMAIL='joel.diekmann02@gmail.com';
+const WALLET={
+  sol:'EF1dMgDifSwHPEawwsyNE3LVM1zzVCsa1kp3htk4Ci2S',
+  eth:'0xd9953Bca9c7628031198E9C114B9326B980E507c',
+  btc:'bc1p7xu8wprpruma3jywq6h94pgutpge0yesk8f68elkgcyfmgccpkpq5pc4ee'
+};
+const PAY_ICO={paypal:'🅿️',sol:'◎',eth:'Ξ',btc:'₿',cash:'💶'};
+const PAY_LABEL={paypal:'PayPal',sol:'Solana (SOL)',eth:'Ethereum (ETH)',btc:'Bitcoin (BTC)'};
+const CRYPTO_URI={sol:a=>'solana:'+a,eth:a=>'ethereum:'+a,btc:a=>'bitcoin:'+a};
+let payMethod=null;
+
+function openCheckout(){
+  if(!itemCount())return;
+  payMethod=null;
+  document.getElementById('co-err').textContent='';
+  document.getElementById('pay-detail').innerHTML='';
+  renderCoSummary();
+  renderPayMethods();
+  document.getElementById('checkout').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCheckout(){document.getElementById('checkout').classList.remove('open');document.body.style.overflow='';}
+function renderCoSummary(){
+  const items=Object.entries(cart).map(([id,q])=>{const p=prod(id);return `<div class="ci"><span>${q}× ${p.name}</span><span>${euro(p.price*q)}</span></div>`;}).join('');
+  document.getElementById('co-sum').innerHTML=`${items}
+    <div class="ci"><span>${t('cart_del')}</span><span>${euro(deliveryFee())}</span></div>
+    <div class="tot"><span>${t('cart_total')}</span><span>${euro(grandTotal())}</span></div>`;
+}
+function renderPayMethods(){
+  const order=['paypal','sol','eth','btc','cash'];
+  const label=k=>k==='cash'?t('co_method_cash'):PAY_LABEL[k];
+  document.getElementById('pay-methods').innerHTML=order.map(k=>
+    `<div class="pay-method${payMethod===k?' sel':''}" onclick="selectPay('${k}')"><span class="pm-ico">${PAY_ICO[k]}</span> ${label(k)}</div>`).join('');
+}
+function selectPay(k){payMethod=k;renderPayMethods();renderPayDetail();document.getElementById('co-err').textContent='';}
+function renderPayDetail(){
+  const d=document.getElementById('pay-detail');
+  if(!payMethod){d.innerHTML='';return;}
+  if(payMethod==='cash'){d.innerHTML=`<p class="note">${t('co_cash_note')}</p>`;return;}
+  if(payMethod==='paypal'){
+    d.innerHTML=`<p class="note">${t('co_paypal_note')}</p>
+      <div class="addr-box"><code>${PAYPAL_EMAIL}</code><button class="copy-btn" onclick="copyText('${PAYPAL_EMAIL}',this)">${t('co_copy')}</button></div>`;
+    return;
+  }
+  const addr=WALLET[payMethod],uri=CRYPTO_URI[payMethod](addr);
+  const qr=`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=0&data=${encodeURIComponent(uri)}`;
+  const warn=payMethod==='btc'?`<div class="btc-warn">${t('co_btc_warn')}</div>`:'';
+  d.innerHTML=`<p class="note">${t('co_crypto_note').replace('{T}',euro(grandTotal()))}</p>${warn}
+    <div class="qr-wrap"><img src="${qr}" alt="QR ${PAY_LABEL[payMethod]}" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+    <div class="addr-box"><code>${addr}</code><button class="copy-btn" onclick="copyText('${addr}',this)">${t('co_copy')}</button></div>`;
+}
+function copyText(txt,btn){
+  const done=()=>{btn.textContent=t('co_copied');setTimeout(()=>{btn.textContent=t('co_copy');},1400);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,cb){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);if(cb)cb();}
+function sendFinalOrder(){
+  const name=document.getElementById('co-name').value.trim();
+  const addr=document.getElementById('co-addr').value.trim();
+  const phone=document.getElementById('co-phone').value.trim();
+  const err=document.getElementById('co-err');
+  if(!name||!addr||!phone){err.textContent=t('co_need');return false;}
+  if(!payMethod){err.textContent=t('co_pick_pay');return false;}
+  const lines=Object.entries(cart).map(([id,q])=>{const p=prod(id);return `- ${q}x ${p.name} (${euro(p.price*q)})`;});
+  let payTxt;
+  if(payMethod==='cash')payTxt='Bar bei Lieferung';
+  else if(payMethod==='paypal')payTxt=`PayPal im Voraus (${PAYPAL_EMAIL}) — bezahlt ✅`;
+  else payTxt=`${PAY_LABEL[payMethod]} im Voraus — bezahlt ✅`;
+  const msg=`Hallo! Neue Bestellung – Lieferdienst Bergheim:\n\n${lines.join('\n')}\n\nZwischensumme: ${euro(subtotal())}\nLieferung: ${euro(deliveryFee())}\nGesamt: ${euro(grandTotal())}\n\nName: ${name}\nAdresse: ${addr}\nTelefon: ${phone}\n\nZahlung: ${payTxt}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+  return false;
+}
+
 /* init */
 renderChips();
 renderCatalog();
@@ -451,7 +578,8 @@ updateListLink();
 document.getElementById('search').addEventListener('input',e=>renderCatalog(e.target.value));
 document.getElementById('listText').addEventListener('input',updateListLink);
 // re-render dynamic content when language changes
-window.addEventListener('langchange',()=>{renderChips();renderCatalog(document.getElementById('search').value);renderCart();});
+window.addEventListener('langchange',()=>{renderChips();renderCatalog(document.getElementById('search').value);renderCart();
+  if(document.getElementById('checkout').classList.contains('open')){renderCoSummary();renderPayMethods();renderPayDetail();}});
 document.getElementById('listBudget').addEventListener('input',updateListLink);
 </script>
 </body>
